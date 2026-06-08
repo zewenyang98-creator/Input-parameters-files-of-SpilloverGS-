@@ -1,0 +1,137 @@
+tmax = 23.0             # Total simulation time (hours)
+dt   = 0.0001             # Time step for calculation (hours)
+
+area_lake = 9.061e6     # Lake initial area A0 (m^2); 0 means read 'Lake Level_z - Storage_V Data (z-V)' block below
+z_lake_water = 2929.0   # Initial lake water level (m)
+z_dam_ini    = 2930.0   # Initial dam crest / sill elevation (m)
+z_lake_bottom = 2880.0  # Lake bottom elevation (m)
+z_dam_base   = 2880.0   # Elevation of base of dam (m) to calculate slope
+length_dam_slope = 1080.0     # Length of the downstream slope part (m)
+
+Qin    = 1680.0                 # Inflow discharge into the lake (m^3/s)
+D50_grain_size = 0.0095 # D50, Representative grain size of dam material (m)
+ap = 2.61e-5   # Entrainment empirical parameter (-)
+Wratio = 5.0            # Breach width-to-depth ratio (W = Wratio * h)
+crest_shape = 1      # Notch geometry: 0=V-shape, 1=Inverted circular segment
+
+# Lake Shape Mode (only used if area_lake > 0):
+# 0 = Box-like (Constant s lake  lake area are with depthththth, cuboid geometry)
+# 1 = Linear (Area increases linearly from 0 at z_lake_bottom to area_lake at z_lake_water)
+# 2 = Quadratic (Area increases quadratically, V-valley-like geometry)
+lake_shape_mode = 2
+
+# Breach velocity mode
+# 0 = Manning velocity: U = (1/n) * h^(2/3) * S^(1/2)
+# 1 = Critical-flow velocity: U = sqrt(g * h)
+flow_velocity_mode = 0    
+
+# flow erosion mode
+# 0 = Uncoupled erosion: tau* = h * S / (R * D50)
+# 1 = Coupled erosion: tau* = h * S_f / (R * D50)
+flow_erosion_mode = 0
+
+
+# Data Table: Stage-Storage and Observations
+# Field separator: "Tab" "	"
+# Columns 1-2: Lake Elevation (z) vs Lake Volume (V). Must be monotonically increasing.
+# Columns 3-4: Time (t) vs Observed Discharge (Q).
+# Columns 5-7: Time (t) vs Observed Crest Elevation and Lake Elevation (LE).
+# Time units are interpreted from the header:
+z (m)    V (m3)        T (h)      Q (m3/s)        T (h)      LE（m）
+2880.33	2476560	1.20233	177.215
+2881.6	3245470	3.45914	506.329
+2882.87	4261300	4.50973	1088.61
+2884.12	6758210	5.05447	1822.78
+2885.33	10242000	5.5214	2607.59
+2886.58	13479600	5.91051	3443.04
+2887.85	16223800	6.14397	4253.16
+2889.1	18967700	6.41634	5139.24
+2890.35	21711500	6.61089	5949.37
+2891.6	24702200	6.80545	6455.7
+2892.83	27939500	7.0389	6734.18
+2894.08	31424000	7.3891	7063.29
+2895.31	35402000	7.5837	7468.35
+2896.55	39133100	7.7393	8025.32
+2897.8	42864600	7.8949	8329.11
+2899.03	46595700	8.2062	8784.81
+2900.26	50573700	8.4786	9012.66
+2901.47	55045100	9.179	9696.2
+2902.69	59763400	9.4903	10000
+2903.92	64235300	10.3074	9569.62
+2905.15	68954000	11.3191	9063.29
+2906.35	74165800	12.3696	8455.7
+2907.56	79377900	12.8366	7670.89
+2908.76	84589700	13.1868	6810.13
+2909.97	90295700	13.6537	6050.63
+2911.15	96741700	14.0039	5240.51
+2912.33	102941000	14.393	4379.75
+2913.53	109140000	14.7432	3569.62
+2914.71	115586000	15.1323	2734.18
+2915.87	122525000	15.5992	2050.63
+2917.05	129465000	16.8833	1873.42
+2918.21	136652000		
+2919.35	144084000		
+2920.48	152257000		
+2921.6	160678000		
+2922.73	168851000		
+2923.84	177270000		
+2924.94	185937000		
+2926.03	194850000		
+2927.14	203764000		
+2928.23	212924000		
+2929.29	222577000		
+2930.34	232477000		
+2931.38	242376000		
+2932.42	252770000		
+2933.45	262916000		
+2934.47	273062000		
+2935.48	283702000		
+2936.44	295081000		
+2937.43	306214000		
+2938.43	317348000		
+2939.43	328234000		
+2940.4	339861000		
+2941.33	351980000		
+2942.26	364100000		
+2943.19	376219000		
+2944.12	388092000		
+2945.02	400457000		
+2945.9	413316000		
+2946.78	425928000		
+2947.67	438541000		
+2948.53	451399000		
+2949.39	464258000		
+2950.27	477117000		
+2951.11	490469000		
+2951.94	503821000		
+2952.77	517173000		
+2953.61	530525000		
+2954.42	544123000		
+2955.22	557968000		
+2956.01	572060000		
+2956.79	586151000		
+2957.58	600242000		
+2958.38	613841000		
+2959.18	627685000		
+2959.95	641777000		
+2960.68	656361000		
+2961.42	670698000		
+2962.18	685036000		
+2962.91	699620000		
+2963.63	714204000		
+2964.35	728541000		
+2965.06	743372000		
+2965.76	758202000		
+2966.46	773032000		
+2967.14	787862000		
+2967.83	802692000		
+2968.53	817523000		
+2969.21	832353000		
+2969.86	847429000		
+2970.53	862753000		
+2971.21	877829000		
+2971.88	892906000		
+2972.51	908229000		
+2973.16	923552000		
+2973.81	938875000		
+2974.44	954444000		

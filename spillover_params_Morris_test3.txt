@@ -1,0 +1,40 @@
+tmax = 0.5             # Total simulation time (hours)
+dt   = 0.0000139             # Time step for calculation (hours)
+
+area_lake = 1.1e+4     # Lake initial area A0 (m^2); 0 means read 'Lake Level_z - Storage_V Data (z-V)' block below
+z_lake_water = 6.0   # Initial lake water level (m)
+z_dam_ini    = 5.96   # Initial dam crest / sill elevation (m)
+z_lake_bottom = 0.0  # Lake bottom elevation (m)
+z_dam_base   = 0.0   # Elevation of base of dam (m) to calculate slope
+length_dam_slope   = 3.0   # Length of the dam / channel (m)
+
+Qin    = 0.0         # Inflow discharge into the lake (m^3/s)
+D50_grain_size = 0.008 # D50, Representative grain size of dam material (m)
+ap = 4.2e-5               # Entrainment empirical parameter (-)
+Wratio = 5.0            # Breach width-to-depth ratio (W = Wratio * h)
+crest_shape = 1      # Notch geometry: 0=V-shape, 1=Inverted circular segment
+
+# Flow Velocity Formula Selection:
+# 0 = Manning's formula: U = (1/n) * h^(2/3) * S^(1/2) (n derived from D50_grain_size)
+# 1 = Critical flow formula: U = sqrt(g * h)
+flow_velocity_mode = 0
+flow_erosion_mode = 0
+
+
+# Lake Shape Mode (only used if area_lake > 0):
+# 0 = Box-like (Constant area area_lake, cuboid geometry)
+# 1 = Linear (Area increases linearly from 0 at z_lake_bottom to area_lake at z_lake_water)
+# 2 = Quadratic (Area increases quadratically, bowl-like geometry)
+lake_shape_mode = 1
+
+plot_obs_Q  = 1         # Plot observed discharge (T-Q)
+plot_obs_ZL = 1         # Plot observed lake level (T-LE)
+
+
+# Field separator: "Tab" "\t"
+# Columns 1-2: Lake Elevation (z) vs Lake Volume (V). Must be monotonically increasing.
+# Columns 3-4: Time (t) vs Observed Discharge (Q).
+# Columns 5-7: Time (t) vs Observed Crest Elevationa nd Lake Elevation (z_lake).
+# Time units are interpreted from the header:
+z(m)	V(m3)	t(h)	Q(m3/s)	t(s)	z_crest(m)	z_lake(m)
+		0.105	220			

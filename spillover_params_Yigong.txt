@@ -1,0 +1,76 @@
+tmax = 30.0             # Total simulation time (hours)
+dt   = 0.001        # Time step for calculation (hours)
+
+area_lake = 5.66e7      # Lake initial area A0 (m^2); 0 means read 'Lake Level_z - Storage_V Data (z-V)' block below
+z_lake_water = 2266.5   # Initial lake water level (m)
+z_dam_ini    = 2264.41  # Initial dam crest / sill elevation (m)
+z_lake_bottom = 2210.0  # Lake bottom elevation (m)
+z_dam_base   = 2210.0   # Elevation of base of dam (m) to calculate slope
+length_dam_slope   = 2000.0   # Length of the dam / channel (m)
+
+Qin    = 800.0          # Inflow discharge into the lake (m^3/s)
+D50_grain_size = 0.0104 # D50, Representative grain size of dam material (m)
+ap = 4.6e-5             # Entrainment empirical parameter (-)
+Wratio = 5           # Breach width-to-depth ratio (W = Wratio * h)
+crest_shape = 1      # Notch geometry: 0=V-shape, 1=Inverted circular segment
+
+# Lake Shape Mode (only used if area_lake > 0):
+# 0 = Box-like (Constant s lake  lake area are with depthththth, cuboid geometry)
+# 1 = Linear (Area increases linearly from 0 at z_lake_bottom to area_lake at z_lake_water)
+# 2 = Quadratic (Area increases quadratically, V-valley-like geometry)
+lake_shape_mode = 2
+
+# Breach velocity mode
+# 0 = Manning velocity: U = (1/n) * h^(2/3) * S^(1/2)
+# 1 = Critical-flow velocity: U = sqrt(g * h)
+flow_velocity_mode = 0    
+
+# flow erosion mode
+# 0 = Uncoupled erosion: tau* = h * S / (R * D50)
+# 1 = Coupled erosion: tau* = h * S_f / (R * D50)
+flow_erosion_mode = 0
+
+# Field separator: "Tab" "	"
+# Columns 1-2: Lake Elevation (z) vs Lake Volume (V). Must be monotonically increasing.
+# Columns 3-4: Time (t) vs Observed Discharge (Q).
+# Columns 5-7: Time (t) vs Observed Crest Elevation and Lake Elevation (LE).
+# Time units are interpreted from the header:
+z (m)	V (m3)	T (h)	Q (m3/s)	T (h)	z_crest(m)	 z_crest(m)   LE (m)
+2208.3	35678600.0	1.875	1324.5	0.920537		2267.09
+2209.22	47674000.0	2.54808	7947.02	2.93293		2266.67
+2210.13	59976900.0	3.55769	9492.27	4.10424		2265.39
+2211.01	72587500.0	4.56731	21412.8	4.76349		2263.83
+2211.84	86735900.0	5.04808	35982.3	5.45946		2261.99
+2212.61	102422000.0	5.52885	36423.8	5.9725		2260.14
+2213.38	118108000.0	6.00962	44812.4	6.44875		2258.72
+2214.16	133487000.0	6.53846	44150.1	6.96186		2256.74
+2214.94	149173000.0	7.01923	51876.4	7.47542		2253.76
+2215.66	165782000.0	7.5	78807.9	7.95278		2249.93
+2216.34	183314000.0	8.02885	94810.34	8.46666		2246.24
+2217.02	200846000.0	8.55769	94039.7	8.98047		2242.7
+2217.66	218993000.0	9.03846	92053	9.45758		2239.43
+2218.2	238677000.0	9.51923	80353.2	9.9712		2236.31
+2218.84	255286000.0	10.0481	70640.2	10.4847		2233.48
+2219.46	274048000.0	10.5288	64679.9	10.9613		2231.35
+2220.0	293426000.0	11.0096	45253.9	11.4744		    2229.22
+2220.54	312803000.0	11.5385	46136.9	11.9874		2227.52
+2221.09	332180000.0	12.0192	35761.6	12.4637		2225.96
+2221.75	349404000.0	12.5	34878.6	12.9766		2224.4
+2222.27	368781000.0	13.0288	27152.3	13.4894		2223.12
+2222.78	388466000.0	13.5577	26048.6	13.9656		2221.99
+2223.36	407843000.0	13.9904	19867.5	14.5148		2220.99
+2223.95	426605000.0	14.5192	21412.8	14.9909		2219.86
+2224.54	445367000.0	15.0481	20529.8	15.5035		2219.01
+2225.11	445367000.0	15.5288	17880.8	15.9795		2218.16
+2225.67	483199000.0	16.0096	16114.8	16.4921		2217.3
+2226.2	502576000.0	16.5385	13024.3	17.0045		2216.74
+2226.73	521953000.0	17.0192	10816.8	17.9929		2215.46
+2227.3	541023000.0	18.0288	8830.02	19.0179		2214.18
+2227.88	560092000.0	19.0385	7064.02	19.9695		2213.33
+2228.3	580085000.0	20.0481	6181.02	20.9944		2212.34
+2228.98	608997000.0	21.0096	5518.76	22.0191		2211.49
+2229.8	636678000.0	22.0192	3973.51	23.0073		2210.78
+2230.34	661592000.0	23.0288	3532.01	23.9954		2210.07
+2230.82	681892000.0	23.9904	3311.26	24.9833		2209.79
+2231.34	701576000.0	25	1986.75	26.0078		2209.65
+2231.99	719416000.0	26.0096		1103.75		

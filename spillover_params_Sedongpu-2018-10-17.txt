@@ -1,0 +1,113 @@
+tmax = 20.0             # Total simulation time (hours)
+dt   = 0.001             # Time step for calculation (hours)
+
+area_lake = 1.575e7     # Lake initial area A0 (m^2); 0 means read 'Lake Level_z - Storage_V Data (z-V)' block below
+z_lake_water = 2848     # Initial lake water level (m)
+z_dam_ini    = 2846     # Initial dam crest / sill elevation (m)
+z_lake_bottom = 2750    # Lake bottom elevation (m)
+z_dam_base   = 2750     # Elevation of base of dam (m) to calculate slope
+length_dam_slope = 2500.0   # Length of the dam / channel (m)
+
+Qin    = 2200.0         # Inflow discharge into the lake (m^3/s)
+D50_grain_size = 0.0066  # D50, Representative grain size of dam material (m)
+ap = 2.2e-5               # Entrainment empirical parameter (-)
+Wratio = 5.0            # Breach width-to-depth ratio (W = Wratio * h)
+crest_shape = 1      # Notch geometry: 0=V-shape, 1=Inverted circular segment
+
+#Only for 0D:
+flow_velocity_mode = 0
+flow_erosion_mode = 0
+
+
+# Lake Shape Mode (only used if area_lake > 0):
+# 0 = Box-like (Constant area area_lake, cuboid geometry)
+# 1 = Linear (Area increases linearly from 0 at z_lake_bottom to area_lake at z_lake_water)
+# 2 = Quadratic (Area increases quadratically, bowl-like geometry)
+lake_shape_mode = 2
+
+
+# 0 = do not plot observed data even if observation columns exist in the table
+# 1 = plot observed data from the table if available
+plot_obs_Q  = 1         # Plot observed discharge (T-Q)
+plot_obs_ZL = 1         # Plot observed lake level (T-LE)
+
+
+# Field separator: "Tab" "\t"
+# Columns 1-2: Lake Elevation (z) vs Lake Volume (V). Must be monotonically increasing.
+# Columns 3-4: Time (t) vs Observed Discharge (Q).
+# Columns 5-7: Time (t) vs Observed Crest Elevationa nd Lake Elevation (z_lake).
+# Time units are interpreted from the header:
+z(m)	V(m3)	t(h)	Q(m3/s)	t(h)	z_crest(m)	z_lake(m)
+2755.45	663350	2.17391	2769.23
+2757.27	995025	2.87625	14769.2
+2759.09	995025	4.64883	23000.0
+2760.91	1990050	9.0301	12725.3
+2762.73	4311770	10.5017	8835.16
+2764.52	7296850	11.1706	7186.81
+2766.34	9950250	11.7391	5934.07
+2768.16	12272000	12.4415	4747.25
+2769.95	15257000	13.8462	4021.98
+2771.74	19568800	14.5485	3692.31
+2773.51	24543900	15.2843	3428.57
+2775.28	29187400	17.3913	2967.03
+2777.07	34494200		
+2778.81	41127700		
+2780.51	49419600		
+2782.2	58374800		
+2783.89	67330000		
+2785.58	75953600		
+2787.25	84908800		
+2788.89	95190700		
+2790.51	106468000		
+2792.12	117413000		
+2793.74	128358000		
+2795.35	138972000		
+2796.94	150249000		
+2798.48	162521000		
+2800.05	174793000		
+2801.62	186733000		
+2803.18	199337000		
+2804.7	212272000		
+2806.21	225207000		
+2807.7	238474000		
+2809.19	252405000		
+2810.68	266003000		
+2812.17	279934000		
+2813.64	293864000		
+2815.13	307463000		
+2816.57	321393000		
+2818.01	336318000		
+2819.44	351244000		
+2820.88	366169000		
+2822.32	380763000		
+2823.74	395688000		
+2825.08	411609000		
+2826.41	427529000		
+2827.78	443449000		
+2829.12	459701000		
+2830.45	475622000		
+2831.79	491542000		
+2833.11	508126000		
+2834.39	524710000		
+2835.66	541957000		
+2836.92	559204000		
+2838.21	576119000		
+2839.47	593035000		
+2840.71	610614000		
+2841.94	628192000		
+2843.16	646103000		
+2844.39	663682000		
+2845.58	681924000		
+2846.74	700166000		
+2847.95	718076000		
+2849.17	735655000		
+2850.35	753566000		
+2851.49	772139000		
+2852.63	790713000		
+2853.76	809619000		
+2854.9	828192000		
+2856.01	847098000		
+2857.22	865340000		
+2858.51	882587000		
+2859.49	900498000		
+2751.82	331675		
